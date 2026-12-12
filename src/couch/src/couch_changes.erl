@@ -432,6 +432,10 @@ get_changes_timeout(Args, Callback) ->
     DefaultTimeout = chttpd_util:get_chttpd_config_integer(
         "changes_timeout", 60000
     ),
+    io:format("~n +++++++ Heartbeat:~p <- ~p:~p@~B", [Heartbeat, ?MODULE, ?FUNCTION_NAME, ?LINE]),
+    io:format("~n +++++++ Timeout:~p <- ~p:~p@~B", [Timeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
+    io:format("~n +++++++ ResponseType:~p <- ~p:~p@~B", [ResponseType, ?MODULE, ?FUNCTION_NAME, ?LINE]),
+    io:format("~n +++++++ DefaultTimeout:~p <- ~p:~p@~B", [DefaultTimeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     case Heartbeat of
         undefined ->
             case Timeout of

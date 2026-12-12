@@ -36,9 +36,12 @@ send(Dest, Msg) ->
 -spec recv([any()], integer(), function(), any(), timeout(), timeout()) ->
     {ok, any()} | {timeout, any()} | {error, atom()} | {error, atom(), any()}.
 recv(Refs, Keypos, Fun, Acc0, infinity, PerMsgTO) ->
+    io:format("~n +++++++ Timeout=infinity:~p <- ~p:~p@~B", [Timeout=infinity, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     process_mailbox(Refs, Keypos, Fun, Acc0, nil, PerMsgTO);
 recv(Refs, Keypos, Fun, Acc0, GlobalTimeout, PerMsgTO) ->
+    io:format("~n +++++++ GlobalTimeout:~p <- ~p:~p@~B", [GlobalTimeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     TimeoutRef = make_ref(),
+    io:format("~n +++++++ TimeoutRef:~p <- ~p:~p@~B", [TimeoutRef, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     TRef = erlang:send_after(GlobalTimeout, self(), {timeout, TimeoutRef}),
     try
         process_mailbox(Refs, Keypos, Fun, Acc0, TimeoutRef, PerMsgTO)

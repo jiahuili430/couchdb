@@ -52,6 +52,7 @@ go(Parent, ParentRef, DbName, Timeout, ClientReq) ->
     },
     Resp =
         try
+            io:format("~n +++++++ Timeout:~p <- ~p:~p@~B", [Timeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
             receive_results(Workers, Acc, Timeout)
         after
             rexi_monitor:stop(RexiMon),
@@ -141,16 +142,21 @@ wait_db_updated({Pid, Ref}) ->
     end.
 
 receive_results(Workers, Acc0, Timeout) ->
+    io:format("~n +++++++ Timeout:~p <- ~p:~p@~B", [Timeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     Fun = fun handle_message/3,
     case rexi_utils:recv(Workers, #worker.ref, Fun, Acc0, infinity, Timeout) of
         {timeout, #acc{state = updated} = Acc} ->
+            io:format("~n~n +++++++ {timeout, #acc{state = updated} = Acc} ->~p:~p@~B", [?MODULE, ?FUNCTION_NAME, ?LINE]),
             receive_results(Workers, Acc, Timeout);
         {timeout, #acc{state = waiting} = Acc} ->
+            io:format("~n~n +++++++ {timeout, #acc{state = waiting} = Acc} -> ~p:~p@~B", [?MODULE, ?FUNCTION_NAME, ?LINE]),
             erlang:send(Acc#acc.parent, {state, self(), timeout}),
             receive_results(Workers, Acc#acc{state = unset}, Timeout);
         {timeout, Acc} ->
+            io:format("~n~n +++++++ {timeout, Acc} ->~p:~p@~B", [?MODULE, ?FUNCTION_NAME, ?LINE]),
             receive_results(Workers, Acc#acc{state = timeout}, Timeout);
         {_, Acc} ->
+            io:format("~n~n +++++++ {_, Acc} ->~p:~p@~B", [?MODULE, ?FUNCTION_NAME, ?LINE]),
             {ok, Acc}
     end.
 

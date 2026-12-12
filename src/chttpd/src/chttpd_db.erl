@@ -138,6 +138,7 @@ handle_changes_req1(#httpd{} = Req, Db) ->
         db_open_options = [{user_ctx, couch_db:get_user_ctx(Db)}]
     },
     {HDt, _} = couch_changes:get_changes_timeout(ChangesArgs, fun changes_callback/2),
+    io:format("~n +++++++ HDt:~p <- ~p:~p@~B", [HDt, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     Max = chttpd:chunked_response_buffer_size(),
     case ChangesArgs#changes_args.feed of
         "normal" ->
@@ -146,6 +147,7 @@ handle_changes_req1(#httpd{} = Req, Db) ->
             Suffix = mem3:shard_suffix(Db),
             Etag = chttpd:make_etag({Info, Suffix}),
             DeltaT = timer:now_diff(os:timestamp(), T0) / 1000,
+            io:format("~n +++++++ DeltaT:~p <- ~p:~p@~B", [DeltaT, ?MODULE, ?FUNCTION_NAME, ?LINE]),
             couch_stats:update_histogram([couchdb, dbinfo], DeltaT),
             chttpd:etag_respond(Req, Etag, fun() ->
                 Acc0 = #cacc{
@@ -237,6 +239,8 @@ changes_callback({timeout, Seq}, #cacc{feed = eventsource, heartbeat_seq = true}
             maybe_heartbeat(Acc, "event: heartbeat\ndata: \n\n")
     end;
 changes_callback({timeout, _Seq}, #cacc{feed = eventsource} = Acc) ->
+    io:format("~n +++++++ changes_callback({timeout, _Seq}, #cacc{feed = eventsource} = Acc) ->
+    _Seq:~p <- ~p:~p@~B", [_Seq, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     maybe_heartbeat(Acc, "event: heartbeat\ndata: \n\n");
 changes_callback({stop, _EndSeq, _Pending}, #cacc{feed = eventsource, buffer = []} = Acc) ->
     chttpd:end_delayed_json_response(Acc#cacc.mochi);
@@ -285,6 +289,8 @@ changes_callback(waiting_for_updates, Acc) ->
     #cacc{buffer = Buf} = Acc,
     send_changes_chunk(Acc#cacc{buffer = [], bufsize = 0}, Buf);
 changes_callback({timeout, Seq}, #cacc{heartbeat_seq = true} = Acc) ->
+    io:format("~n +++++++ changes_callback({timeout, Seq}, #cacc{heartbeat_seq = true} = Acc) ->
+    Seq:~p <- ~p:~p@~B", [Seq, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     case heartbeat_seq_due(Seq, Acc) of
         true ->
             Data = [Acc#cacc.prepend, ?JSON_ENCODE(heartbeat_json(Seq))],
@@ -293,6 +299,8 @@ changes_callback({timeout, Seq}, #cacc{heartbeat_seq = true} = Acc) ->
             maybe_heartbeat(Acc, "\n")
     end;
 changes_callback({timeout, _Seq}, Acc) ->
+    io:format("~n +++++++ changes_callback({timeout, _Seq}, Acc) ->
+    _Seq:~p <- ~p:~p@~B", [_Seq, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     maybe_heartbeat(Acc, "\n");
 changes_callback({error, Reason}, #cacc{mochi = #httpd{}} = Acc) ->
     #cacc{mochi = Req} = Acc,

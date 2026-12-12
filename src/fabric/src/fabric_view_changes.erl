@@ -40,7 +40,8 @@
 -define(BADSEQ, badseq).
 
 % Heartbeat frequency for normal feeds
--define(NORMAL_TIMEOUT, 5000).
+%%-define(NORMAL_TIMEOUT, 5000).
+-define(NORMAL_TIMEOUT, 1).
 
 go(DbName, Feed, Options, Callback, Acc0) when
     Feed == "continuous" orelse
@@ -52,6 +53,7 @@ go(DbName, Feed, Options, Callback, Acc0) when
         ok ->
             {ok, Acc} = Callback(start, Acc0),
             {Timeout, _} = couch_changes:get_changes_timeout(Args, Callback),
+            io:format("~n +++++++ {Feed, Timeout} :~p <- ~p:~p@~B", [{Feed, Timeout}, ?MODULE, ?FUNCTION_NAME, ?LINE]),
             Ref = make_ref(),
             Parent = self(),
             ClientReq = chttpd_util:mochiweb_client_req_get(),
@@ -87,6 +89,8 @@ go(DbName, "normal", Options, Callback, Acc0) ->
     case validate_start_seq(Since) of
         ok ->
             {ok, Acc} = Callback(start, Acc0),
+            io:format("~n +++++++ {Feed=normal, Timeout}:~p <- ~p:~p@~B", [normal_timeout(Args), ?MODULE, ?FUNCTION_NAME, ?LINE]),
+            timer:sleep(10000),
             {ok, Collector} = send_changes(
                 DbName,
                 Args,
@@ -102,12 +106,18 @@ go(DbName, "normal", Options, Callback, Acc0) ->
     end.
 
 normal_timeout(#changes_args{heartbeat = HB}) when is_integer(HB) ->
-    min(?NORMAL_TIMEOUT, HB);
+    MinNormalTimeoutAndHB = min(?NORMAL_TIMEOUT, HB),
+    io:format("~n +++++++ MinNormalTimeoutAndHB:~p <- ~p:~p@~B", [MinNormalTimeoutAndHB, ?MODULE, ?FUNCTION_NAME, ?LINE]),
+    MinNormalTimeoutAndHB;
 normal_timeout(#changes_args{}) ->
+    io:format("~n +++++++ NORMAL_TIMEOUT:~p <- ~p:~p@~B", [?NORMAL_TIMEOUT, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     ?NORMAL_TIMEOUT.
 
 keep_sending_changes(DbName, Args, Callback, Seqs, AccIn, Timeout, UpListen, T0) ->
     #changes_args{limit = Limit, feed = Feed, heartbeat = Heartbeat, dir = Dir} = Args,
+    io:format("~n +++++++ Timeout:~p <- ~p:~p@~B", [Timeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
+    io:format("~n +++++++ Feed:~p <- ~p:~p@~B", [Feed, ?MODULE, ?FUNCTION_NAME, ?LINE]),
+    io:format("~n +++++++ Heartbeat:~p <- ~p:~p@~B", [Heartbeat, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     {ok, Collector} = send_changes(DbName, Args, Callback, Seqs, AccIn, Timeout),
     #collector{
         limit = Limit2,
@@ -157,6 +167,8 @@ keep_sending_changes(DbName, Args, Callback, Seqs, AccIn, Timeout, UpListen, T0)
     end.
 
 send_changes(DbName, ChangesArgs, Callback, PackedSeqs, AccIn, Timeout) ->
+    io:format("~n +++++++ Timeout:~p <- ~p:~p@~B", [Timeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
+%%    timer:sleep(2000),
     LiveNodes = [node() | nodes()],
     AllLiveShards = mem3:live_shards(DbName, LiveNodes),
     Seqs0 = unpack_seqs(PackedSeqs, DbName),
@@ -237,6 +249,7 @@ send_changes(DbName, ChangesArgs, Callback, PackedSeqs, AccIn, Timeout) ->
     end.
 
 send_changes(DbName, Workers, Seqs, ChangesArgs, Callback, AccIn, Timeout) ->
+    io:format("~n +++++++ Timeout:~p <- ~p:~p@~B", [Timeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     State = #collector{
         db_name = DbName,
         query_args = ChangesArgs,
@@ -252,6 +265,8 @@ send_changes(DbName, Workers, Seqs, ChangesArgs, Callback, AccIn, Timeout) ->
     receive_results(Workers, State, Timeout, Callback).
 
 receive_results(Workers, State, Timeout, Callback) ->
+    io:format("~n +++++++ Timeout:~p <- ~p:~p@~B", [Timeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
+%%    timer:sleep(2000),
     case
         rexi_utils:recv(
             Workers,
@@ -263,6 +278,7 @@ receive_results(Workers, State, Timeout, Callback) ->
         )
     of
         {timeout, NewState0} ->
+            io:format("~n~n +++++++ {timeout, NewState0} ->~p:~p@~B", [?MODULE, ?FUNCTION_NAME, ?LINE]),
             % Send the seq with the heartbeat so callbacks can checkpoint if
             % they want to.
             Seq = pack_seqs(NewState0#collector.counters),
@@ -270,6 +286,7 @@ receive_results(Workers, State, Timeout, Callback) ->
             NewState = NewState0#collector{user_acc = AccOut},
             receive_results(Workers, NewState, Timeout, Callback);
         {_, NewState} ->
+            io:format("~n~n +++++++ {_, NewState} ->~p:~p@~B", [?MODULE, ?FUNCTION_NAME, ?LINE]),
             {ok, NewState}
     end.
 

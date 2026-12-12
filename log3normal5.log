@@ -1,0 +1,174 @@
+[info] 2026-12-12T06:20:23.591702Z node1@127.0.0.1 <0.226.0> -------- Preflight check: Checking For Monsters
+
+[info] 2026-12-12T06:20:23.591744Z node1@127.0.0.1 <0.226.0> -------- Preflight check: Asserting Admin Account
+
+[info] 2026-12-12T06:20:23.592615Z node1@127.0.0.1 <0.226.0> -------- Apache CouchDB 3.5.4-20c14a3 is starting.
+
+[info] 2026-12-12T06:20:23.592636Z node1@127.0.0.1 <0.227.0> -------- Starting couch_sup
+[info] 2026-12-12T06:20:23.617594Z node1@127.0.0.1 <0.226.0> -------- Apache CouchDB has started. Time to relax.
+
+[info] 2026-12-12T06:20:23.619644Z node1@127.0.0.1 <0.357.0> -------- rexi_server : started servers
+[info] 2026-12-12T06:20:23.620022Z node1@127.0.0.1 <0.361.0> -------- rexi_buffer : started servers
+[warning] 2026-12-12T06:20:23.626629Z node1@127.0.0.1 <0.368.0> -------- creating missing database: _nodes
+[info] 2026-12-12T06:20:23.626651Z node1@127.0.0.1 <0.369.0> -------- open_result error {not_found,no_db_file} for _nodes
+
+ +++++++ Heartbeat:true <- couch_changes:get_changes_timeout@435
+ +++++++ Timeout:undefined <- couch_changes:get_changes_timeout@436[warning] 2026-12-12T06:20:23.638552Z node1@127.0.0.1 <0.381.0> -------- creating missing database: _dbs
+[info] 2026-12-12T06:20:23.638575Z node1@127.0.0.1 <0.384.0> -------- open_result error {not_found,no_db_file} for _dbs
+
+ +++++++ ResponseType:"continuous" <- couch_changes:get_changes_timeout@437
+ +++++++ DefaultTimeout:500 <- couch_changes:get_changes_timeout@438
+ +++++++ Heartbeat:true <- couch_changes:get_changes_timeout@435
+ +++++++ Timeout:undefined <- couch_changes:get_changes_timeout@436
+ +++++++ ResponseType:"continuous" <- couch_changes:get_changes_timeout@437
+ +++++++ DefaultTimeout:500 <- couch_changes:get_changes_timeout@438[notice] 2026-12-12T06:20:23.642382Z node1@127.0.0.1 <0.404.0> -------- mem3_reshard start init()
+[notice] 2026-12-12T06:20:23.642401Z node1@127.0.0.1 <0.405.0> -------- mem3_reshard db monitor <0.405.0> starting
+[notice] 2026-12-12T06:20:23.643188Z node1@127.0.0.1 <0.404.0> -------- mem3_reshard starting reloading jobs
+[notice] 2026-12-12T06:20:23.643201Z node1@127.0.0.1 <0.404.0> -------- mem3_reshard finished reloading jobs
+[info] 2026-12-12T06:20:23.645951Z node1@127.0.0.1 <0.409.0> -------- Apache CouchDB has started. Time to relax.
+
+[info] 2026-12-12T06:20:23.645976Z node1@127.0.0.1 <0.409.0> -------- Apache CouchDB has started on http://127.0.0.1:15984/
+[info] 2026-12-12T06:20:23.645981Z node1@127.0.0.1 <0.409.0> -------- Apache CouchDB has started on http://127.0.0.1:15986/
+[notice] 2026-12-12T06:20:23.646952Z node1@127.0.0.1 <0.445.0> -------- chttpd_auth_cache changes listener died because the _users database does not exist. Create the database to silence this notice.
+[error] 2026-12-12T06:20:23.646998Z node1@127.0.0.1 emulator -------- Error in process <0.446.0> on node 'node1@127.0.0.1' with exit value:
+{database_does_not_exist,[{mem3_shards,load_from_db,[<<"_users">>],[{file,"src/mem3_shards.erl"},{line,463}]},{mem3_shards,load_opts_from_disk,1,[{file,"src/mem3_shards.erl"},{line,436}]},{mem3,props,1,[{file,"src/mem3.erl"},{line,122}]},{mem3_shards,for_docid,3,[{file,"src/mem3_shards.erl"},{line,89}]},{fabric_doc_open,go,3,[{file,"src/fabric_doc_open.erl"},{line,38}]},{chttpd_auth_cache,ensure_auth_ddoc_exists,2,[{file,"src/chttpd_auth_cache.erl"},{line,210}]},{chttpd_auth_cache,listen_for_changes,1,[{file,"src/chttpd_auth_cache.erl"},{line,156}]}]}
+
+[error] 2026-12-12T06:20:23.647048Z node1@127.0.0.1 emulator -------- Error in process <0.446.0> on node 'node1@127.0.0.1' with exit value:
+{database_does_not_exist,[{mem3_shards,load_from_db,[<<"_users">>],[{file,"src/mem3_shards.erl"},{line,463}]},{mem3_shards,load_opts_from_disk,1,[{file,"src/mem3_shards.erl"},{line,436}]},{mem3,props,1,[{file,"src/mem3.erl"},{line,122}]},{mem3_shards,for_docid,3,[{file,"src/mem3_shards.erl"},{line,89}]},{fabric_doc_open,go,3,[{file,"src/fabric_doc_open.erl"},{line,38}]},{chttpd_auth_cache,ensure_auth_ddoc_exists,2,[{file,"src/chttpd_auth_cache.erl"},{line,210}]},{chttpd_auth_cache,listen_for_changes,1,[{file,"src/chttpd_auth_cache.erl"},{line,156}]}]}
+
+[info] 2026-12-12T06:20:23.692014Z node1@127.0.0.1 <0.462.0> -------- couch_replicator_utils : loaded 163 os ca certificates
+[notice] 2026-12-12T06:20:23.700474Z node1@127.0.0.1 <0.485.0> -------- Missing system database _users
+[notice] 2026-12-12T06:20:24.361901Z node1@127.0.0.1 <0.413.0> 6bcb66eeba 127.0.0.1:15984 127.0.0.1 undefined GET / 200 ok 40
+[notice] 2026-12-12T06:20:24.368317Z node1@127.0.0.1 <0.414.0> ec2e0c8825 Setup: [{<<"action">>,<<"enable_cluster">>},{<<"bind_address">>,<<"0.0.0.0">>},{<<"username">>,<<"adm">>},{<<"password">>,<<"****">>},{<<"node_count">>,1}]
+
+[notice] 2026-12-12T06:20:24.369281Z node1@127.0.0.1 <0.131.0> -------- config: [admins] adm set to "'****'" for reason nil
+[notice] 2026-12-12T06:20:24.429085Z node1@127.0.0.1 <0.131.0> -------- config: [admins] adm set to "'****'" for reason nil
+[notice] 2026-12-12T06:20:25.371717Z node1@127.0.0.1 <0.131.0> -------- config: [chttpd] bind_address set to "0.0.0.0" for reason nil
+[notice] 2026-12-12T06:20:25.374706Z node1@127.0.0.1 <0.131.0> -------- config: [cluster] n set to "1" for reason nil
+[error] 2026-12-12T06:20:25.374742Z node1@127.0.0.1 <0.410.0> -------- Supervisor chttpd_sup had child chttpd started with chttpd:start_link() at <0.412.0> exit with reason normal in context child_terminated
+[error] 2026-12-12T06:20:25.374779Z node1@127.0.0.1 <0.410.0> -------- Supervisor chttpd_sup had child chttpd started with chttpd:start_link() at <0.412.0> exit with reason normal in context child_terminated
+[notice] 2026-12-12T06:20:25.376243Z node1@127.0.0.1 <0.414.0> ec2e0c8825 127.0.0.1:15984 127.0.0.1 adm POST /_cluster_setup 201 ok 1011
+[notice] 2026-12-12T06:20:25.447244Z node1@127.0.0.1 <0.568.0> 3e810de338 Setup: [{<<"action">>,<<"finish_cluster">>}]
+
+[notice] 2026-12-12T06:20:25.447259Z node1@127.0.0.1 <0.568.0> 3e810de338 finish_cluster: [{<<"action">>,<<"finish_cluster">>}]
+
+
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316420.214779> <- rexi_utils:recv@44
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.214894> <- rexi_utils:recv@44
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316426.215271> <- rexi_utils:recv@44
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316419.214971> <- rexi_utils:recv@44[notice] 2026-12-12T06:20:25.456521Z node1@127.0.0.1 <0.568.0> 3e810de338 finish_cluster: ok
+
+[notice] 2026-12-12T06:20:25.456588Z node1@127.0.0.1 <0.568.0> 3e810de338 127.0.0.1:15984 127.0.0.1 adm POST /_cluster_setup 201 ok 78
+
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.214947> <- rexi_utils:recv@44
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.214965> <- rexi_utils:recv@44
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316426.215352> <- rexi_utils:recv@44
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316426.215388> <- rexi_utils:recv@44
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316419.215004> <- rexi_utils:recv@44
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316420.214838> <- rexi_utils:recv@44[notice] 2026-12-12T06:20:26.585632Z node1@127.0.0.1 <0.569.0> 35b46a5b69 127.0.0.1:15984 127.0.0.1 adm PUT /db 201 ok 9
+
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215034> <- rexi_utils:recv@44
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215043> <- rexi_utils:recv@44
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215063> <- rexi_utils:recv@44[notice] 2026-12-12T06:20:26.607662Z node1@127.0.0.1 <0.570.0> 3bbca952f3 127.0.0.1:15984 127.0.0.1 adm POST /db 201 ok 4
+
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316427.215645> <- rexi_utils:recv@44
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316420.214873> <- rexi_utils:recv@44
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316419.215023> <- rexi_utils:recv@44[notice] 2026-12-12T06:20:26.624116Z node1@127.0.0.1 <0.571.0> 278263444d 127.0.0.1:15984 127.0.0.1 adm DELETE /db/foo?rev=1-ec9eed9f0705e3b4da268b33a6fd97cc 200 ok 1
+
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215088> <- rexi_utils:recv@44
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215114> <- rexi_utils:recv@44[notice] 2026-12-12T06:20:26.641302Z node1@127.0.0.1 <0.572.0> f595b742a0 127.0.0.1:15984 127.0.0.1 adm POST /db/_bulk_get 200 ok 2
+
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316427.215697> <- rexi_utils:recv@44
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316426.215478> <- rexi_utils:recv@44[notice] 2026-12-12T06:20:26.791715Z node1@127.0.0.1 <0.573.0> d86fc59321 127.0.0.1:15984 127.0.0.1 adm POST /db/_bulk_docs 201 ok 1
+
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316426.215495> <- rexi_utils:recv@44
+ +++++++ Heartbeat:undefined <- couch_changes:get_changes_timeout@435
+ +++++++ Timeout:undefined <- couch_changes:get_changes_timeout@436
+ +++++++ ResponseType:"normal" <- couch_changes:get_changes_timeout@437
+ +++++++ DefaultTimeout:500 <- couch_changes:get_changes_timeout@438
+ +++++++ HDt:500 <- chttpd_db:handle_changes_req1@141
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316426.215523> <- rexi_utils:recv@44
+ +++++++ DeltaT:2.93 <- chttpd_db:handle_changes_req1@150
+ +++++++ NORMAL_TIMEOUT:5 <- fabric_view_changes:normal_timeout@112
+ +++++++ {Feed=normal, Timeout}:5 <- fabric_view_changes:go@92
+ +++++++ NORMAL_TIMEOUT:5 <- fabric_view_changes:normal_timeout@112
+ +++++++ Timeout:5 <- fabric_view_changes:send_changes@169
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215138> <- rexi_utils:recv@44
+ +++++++ Timeout:5 <- fabric_view_changes:send_changes@250
+ +++++++ Timeout:5 <- fabric_view_changes:receive_results@266
+ +++++++ GlobalTimeout:5 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215153> <- rexi_utils:recv@44
+
+ +++++++ {_, NewState} ->fabric_view_changes:receive_results@286[notice] 2026-12-12T06:20:26.830450Z node1@127.0.0.1 <0.574.0> 19c4a53fcc 127.0.0.1:15984 127.0.0.1 adm GET /db/_changes 200 ok 4
+
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215220> <- rexi_utils:recv@44
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ Heartbeat:true <- couch_changes:get_changes_timeout@435
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ Timeout:undefined <- couch_changes:get_changes_timeout@436
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215263> <- rexi_utils:recv@44
+ +++++++ ResponseType:"continuous" <- couch_changes:get_changes_timeout@437
+ +++++++ DefaultTimeout:500 <- couch_changes:get_changes_timeout@438
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ {Feed, Timeout} :{"continuous",500} <- fabric_view_changes:go@56
+ +++++++ Timeout:500 <- fabric_view_changes:keep_sending_changes@117
+ +++++++ Feed:"continuous" <- fabric_view_changes:keep_sending_changes@118
+ +++++++ Heartbeat:true <- fabric_view_changes:keep_sending_changes@119
+ +++++++ Timeout:500 <- fabric_view_changes:send_changes@169
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316417.215294> <- rexi_utils:recv@44
+ +++++++ Timeout:500 <- fabric_view_changes:send_changes@250
+ +++++++ Timeout:500 <- fabric_view_changes:receive_results@266
+ +++++++ GlobalTimeout:500 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316420.214925> <- rexi_utils:recv@44
+
+ +++++++ {_, NewState} ->fabric_view_changes:receive_results@286
+ +++++++ Timeout:500 <- fabric_db_update_listener:go@55
+ +++++++ Timeout:500 <- fabric_db_update_listener:receive_results@145
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39
+ +++++++ GlobalTimeout:60000 <- rexi_utils:recv@42
+ +++++++ TimeoutRef:#Ref<0.2728455581.816316420.214954> <- rexi_utils:recv@44
+ +++++++ Timeout=infinity:infinity <- rexi_utils:recv@39[notice] 2026-12-12T06:20:28.697201Z node1@127.0.0.1 <0.470.0> -------- Started replicator db changes listener <0.817.0>
+
+ +++++++ Heartbeat:undefined <- couch_changes:get_changes_timeout@435
+ +++++++ Timeout:undefined <- couch_changes:get_changes_timeout@436
+ +++++++ ResponseType:"normal" <- couch_changes:get_changes_timeout@437
+ +++++++ DefaultTimeout:500 <- couch_changes:get_changes_timeout@438
+ +++++++ Heartbeat:undefined <- couch_changes:get_changes_timeout@435
+ +++++++ Timeout:infinity <- couch_changes:get_changes_timeout@436
+ +++++++ ResponseType:"normal" <- couch_changes:get_changes_timeout@437
+ +++++++ DefaultTimeout:500 <- couch_changes:get_changes_timeout@438

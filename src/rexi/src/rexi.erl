@@ -206,6 +206,7 @@ stream_last(Msg) ->
 %% the worker pid and doesn't wait for a response from the controller.
 %%
 stream_last(Msg, Timeout) ->
+    io:format("~n +++++++ Timeout:~p <- ~p:~p@~B", [Timeout, ?MODULE, ?FUNCTION_NAME, ?LINE]),
     maybe_init_stream(Timeout),
     rexi:reply(Msg),
     ok.
